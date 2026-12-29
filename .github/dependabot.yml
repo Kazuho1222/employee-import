@@ -19,6 +19,11 @@ updates:
       all-dependencies:
         patterns:
           - '*'
+        # メジャー更新をグループに混ぜると自動マージ対象外になるため、
+        # グループは minor / patch のみにし、メジャーは単体PRに分ける
+        update-types:
+          - 'minor'
+          - 'patch'
 
   # Enable version updates for Docker
   - package-ecosystem: 'docker'
